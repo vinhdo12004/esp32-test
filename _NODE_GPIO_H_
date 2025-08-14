@@ -1,0 +1,39 @@
+#ifndef _NODE_GPIO_H_
+#define _NODE_GPIO_H_
+#include <HardwareSerial.h>     // Reference the ESP32 built-in serial port library
+#include "ModbusServerESP32.h"
+
+extern ModbusServerESP32 mbServer;
+
+/*************************************************************  I/O  *************************************************************/
+// GPIO 19,20 were be used to Type-C Interface; GPIO 0 was be used to Boot Function
+#define RELAY1 1                 // CH1 Enabled Instruction
+#define RELAY2 2                 // CH2 Enabled Instruction
+#define RELAY3 41               // CH3 Enabled Instruction
+#define RELAY4 42                 // CH4 Enabled Instruction
+#define RELAY5 45                 // CH5 Enabled Instruction
+#define RELAY6 46                 // CH6 Enabled Instruction
+#define LED_RGB 38            // LED
+#define BUZZER 21             // Disable all channel instructions
+
+#define Tx1 17             // Tx Enable Instruction
+#define Rx1 18             // Rx Enable Instruction
+
+/***********************************************************  Buzzer  ***********************************************************/
+#define PWM_Channel     1        // PWM Channel
+#define Frequency       1000     // PWM frequencyconst
+#define Resolution      8       // PWM resolution ratio
+#define Dutyfactor      200     // PWM Dutyfactor
+/*************************************************************  I/O  *************************************************************/
+
+void GPIO_Init();
+
+void RGB_Light(uint8_t red_val, uint8_t green_val, uint8_t blue_val);
+
+void Buzzer_PWM(uint16_t Time);
+
+void relay_set(uint8_t relay_ch, uint8_t state);
+ 
+void setRelayFromRegister();
+
+#endif
